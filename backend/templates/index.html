@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hospital Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Hospital Management System</h1>
+
+<h3>Add Patient</h3>
+
+<form action="/add" method="POST">
+
+    Name:
+    <input type="text" name="name" required><br><br>
+
+    Age:
+    <input type="number" name="age" required><br><br>
+
+    Disease:
+    <input type="text" name="disease" required><br><br>
+
+    <button type="submit">
+        Add Patient
+    </button>
+
+</form>
+
+<hr>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Disease</th>
+    <th>Action</th>
+</tr>
+
+{% for patient in patients %}
+
+<tr>
+
+    <td>{{ patient[0] }}</td>
+
+    <td>{{ patient[1] }}</td>
+
+    <td>{{ patient[2] }}</td>
+
+    <td>{{ patient[3] }}</td>
+
+    <td>
+        <a href="/edit/{{ patient[0] }}">Edit</a> |
+        <a href="/delete/{{ patient[0] }}">Delete</a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

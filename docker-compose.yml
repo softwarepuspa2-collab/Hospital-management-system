@@ -1,0 +1,35 @@
+services:
+
+  backend:
+    build: ./backend
+    container_name: mediflow-backend
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - ./backend:/app
+
+    depends_on:
+      - mysql
+
+    restart: always
+
+  mysql:
+    image: mysql:8.0
+    container_name: mediflow-mysql
+
+    env_file:
+      - .env
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    restart: always
+
+volumes:
+  mysql-data:
